@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>SewaPro | Home Services</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#07152f;
+  --card:#102548;
+  --orange:#ff941c;
+  --gold:#ffd27a;
+  --white:#fff;
+  --muted:#aebed4;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Poppins,sans-serif;
+  background:var(--bg);
+  color:white;
+  min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+nav{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;
+  align-items:center;padding:15px 6%;
+  background:#07152ff5;
+  border-bottom:1px solid #ffffff20;
+}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:var(--orange)}
+.nav-btn,.primary{
+  background:linear-gradient(90deg,#ffd27a,#ff891b);
+  color:#09152b;border:0;border-radius:30px;
+  padding:12px 21px;font-weight:800;
+}
+.page{min-height:75vh;padding:55px 6%;text-align:center}
+.hero{
+  min-height:calc(100vh - 70px);
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  background:radial-gradient(ellipse at center,#21477d55,transparent 65%);
+}
+.pill{
+  border:1px solid #ffbd5a66;
+  color:var(--gold);border-radius:30px;
+  padding:8px 18px;font-size:11px;
+  letter-spacing:2px;margin-bottom:25px;
+}
+.hero-icon{
+  font-size:55px;width:100px;height:100px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#ffc15d,#ff8118);
+  border-radius:28px;margin-bottom:25px;
+}
+h1{font-size:clamp(42px,8vw,75px);line-height:1.1}
+.orange{color:var(--orange)}
+.hero p{color:var(--muted);margin:18px 0;line-height:1.8}
+.countdown{
+  display:flex;gap:10px;justify-content:center;
+  flex-wrap:wrap;margin:25px 0;
+}
+.time{
+  background:#ffffff12;border:1px solid #ffffff25;
+  border-radius:13px;padding:13px;width:75px;
+}
+.time b{display:block;font-size:24px;color:var(--gold)}
+.time small{font-size:9px;color:var(--muted)}
+.section-title{font-size:30px;margin-bottom:10px}
+.desc{color:var(--muted);font-size:13px}
+.primary{margin:12px 5px}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;max-width:1000px;margin:30px auto;
+}
+.service,.card{
+  background:linear-gradient(145deg,#17335a,#0c1d38);
+  border:1px solid #ffffff20;
+  border-radius:18px;padding:22px;
+}
+.service{color:white;width:100%}
+.service:hover{border-color:var(--orange);transform:translateY(-4px)}
+.service .emoji{font-size:36px}
+.service h3{font-size:14px;margin:10px 0}
+.form-box{
+  max-width:480px;margin:25px auto;
+  background:var(--card);padding:25px;
+  border:1px solid #ffffff22;border-radius:20px;
+  text-align:left;
+}
+.form-box h3{text-align:center;margin-bottom:15px}
+.field{
+  width:100%;padding:14px;margin:8px 0;
+  background:#08172f;color:white;
+  border:1px solid #ffffff25;
+  border-radius:10px;outline:none;
+}
+.field:focus{border-color:var(--orange)}
+.field::placeholder{color:#9baec8}
+textarea.field{min-height:85px;resize:vertical}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tabs button{
+  flex:1;padding:11px;
+  border:1px solid #ffffff25;
+  background:#091a34;color:white;
+  border-radius:10px;
+}
+.tabs button.active{
+  background:var(--orange);color:#07152f;
+  font-weight:800;
+}
+.action{width:100%;margin-top:12px}
+.notice{font-size:11px;color:var(--muted);margin-top:12px}
+.panel{
+  background:#091a34;border-radius:18px;
+  padding:22px;margin:20px auto;
+  max-width:950px;text-align:left;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin:20px 0;
+}
+.stat{
+  padding:20px;background:#17335a;
+  border-radius:14px;
+}
+.stat b{font-size:25px;color:var(--gold)}
+.stat small{display:block;color:var(--muted)}
+.request-item{
+  background:#17335a;border-radius:12px;
+  padding:16px;margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.request-item p{font-size:12px;color:var(--muted);margin-top:5px}
+footer{
+  text-align:center;padding:30px;
+  border-top:1px solid #ffffff15;
+  color:var(--muted);font-size:12px;
+}
+
+@media(max-width:650px){
+  nav{padding:13px 4%}
+  .logo{font-size:22px}
+  .nav-btn{padding:10px 12px;font-size:11px}
+  .page{padding:45px 5%}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .service{padding:15px 8px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Sewa<span>Pro.</span></div>
+  <button class="nav-btn" onclick="showPage('auth')">LOGIN / SIGN UP</button>
+</nav>
+
+<!-- HOME -->
+<section class="page hero" id="home">
+  <div class="pill">✦ GRAND LAUNCH · 01 JANUARY 2027 ✦</div>
+  <div class="hero-icon">🏠</div>
+  <h1>Welcome to<br><span class="orange">SewaPro</span></h1>
+  <p>Every Service. One Platform.<br>Find trusted professionals at your doorstep.</p>
+
+  <h2 style="color:var(--gold);margin-top:20px">2027 ✨</h2>
+  <div class="desc">OFFICIAL LAUNCH COUNTDOWN</div>
+
+  <div class="countdown">
+    <div class="time"><b id="days">00</b><small>DAYS</small></div>
+    <div class="time"><b id="hours">00</b><small>HOURS</small></div>
+    <div class="time"><b id="minutes">00</b><small>MINUTES</small></div>
+    <div class="time"><b id="seconds">00</b><small>SECONDS</small></div>
+  </div>
+
+  <h3 id="launchMessage" class="orange"></h3>
+  <button class="primary" onclick="showPage('services')">EXPLORE SERVICES →</button>
+  <button class="primary" onclick="showPage('auth')">GET STARTED →</button>
+</section>
+
+<!-- SERVICES -->
+<section class="page hidden" id="services">
+  <h2 class="section-title">Our <span class="orange">Services</span></h2>
+  <p class="desc">Select a service to request a professional.</p>
+
+  <div class="grid" id="serviceGrid"></div>
+  <button class="primary" onclick="showPage('home')">← HOME</button>
+</section>
+
+<!-- LOGIN / SIGN UP -->
+<section class="page hidden" id="auth">
+  <h2 class="section-title">Welcome to <span class="orange">SewaPro</span></h2>
+  <p class="desc">Choose your account type.</p>
+
+  <div class="form-box">
+    <div class="tabs">
+      <button id="customerRole" class="active" onclick="setRole('Customer')">Customer</button>
+      <button id="professionalRole" onclick="setRole('Professional')">Professional</button>
+    </div>
+
+    <div class="tabs">
+      <button id="loginMode" class="active" onclick="setMode('Login')">Login</button>
+      <button id="signupMode" onclick="setMode('Signup')">Sign Up</button>
+    </div>
+
+    <form onsubmit="handleAuth(event)">
+      <input class="field" id="authName" placeholder="Full Name">
+
+      <input class="field" id="authPhone" type="tel"
+      placeholder="10-digit Mobile Number"
+      pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+      <input class="field" id="authAddress"
+      placeholder="Full Address">
+
+      <div id="professionalFields" class="hidden">
+        <select class="field" id="authService">
+          <option value="">Select Your Profession</option>
+          <option>Plumber</option>
+          <option>Electrician</option>
+          <option>AC Technician</option>
+          <option>Painter</option>
+          <option>Geyser Technician</option>
+          <option>Maid</option>
+        </select>
+
+        <input class="field" id="experience" type="number"
+        min="0" max="60" placeholder="Experience in years">
+
+        <input class="field" id="professionalPrice"
+        type="number" min="1" placeholder="Your starting price (₹)">
+
+        <select class="field" id="professionalPayment">
+          <option value="">Payment Mode</option>
+          <option>Cash</option>
+          <option>COD</option>
+          <option>Both</option>
+        </select>
+      </div>
+
+      <input class="field" id="authPassword" type="password"
+      placeholder="Create Password" required minlength="6">
+
+      <button class="primary action" type="submit">CONTINUE →</button>
+    </form>
+
+    <p class="notice" id="authMessage">
+      Sign up to create your account.
+    </p>
+  </div>
+
+  <button class="primary" onclick="showPage('home')">← BACK</button>
+</section>
+
+<!-- CUSTOMER REQUEST -->
+<section class="page hidden" id="request">
+  <h2 class="section-title">Book a <span class="orange">Professional</span></h2>
+  <p class="desc">Enter your details to request a service.</p>
+
+  <div class="form-box">
+    <form onsubmit="submitRequest(event)">
+      <input class="field" id="reqName" placeholder="Your Name" required>
+      <input class="field" id="reqPhone" type="tel"
+      pattern="[6-9][0-9]{9}" maxlength="10"
+      placeholder="Mobile Number" required>
+
+      <textarea class="field" id="reqAddress"
+      placeholder="Complete Address" required></textarea>
+
+      <select class="field" id="reqService"
+      onchange="maidOption()" required>
+        <option value="">Select Service</option>
+        <option>Plumber</option>
+        <option>Electrician</option>
+        <option>AC Technician</option>
+        <option>Painter</option>
+        <option>Geyser Technician</option>
+        <option>Maid</option>
+      </select>
+
+      <div id="maidBox" class="hidden">
+        <label class="desc">Maid Requirement</label>
+        <select class="field" id="maidType">
+          <option value="">Select Type</option>
+          <option>Permanent</option>
+          <option>Temporary</option>
+        </select>
+      </div>
+
+      <textarea class="field" id="reqWork"
+      placeholder="Describe your work"></textarea>
+
+      <label class="desc">Preferred Payment Mode</label>
+      <select class="field" id="reqPayment" required>
+        <option value="">Select Payment</option>
+        <option>Cash</option>
+        <option>COD</option>
+      </select>
+
+      <button class="primary action" type="submit">SUBMIT REQUEST →</button>
+    </form>
+    <p class="notice" id="requestMessage"></p>
+  </div>
+  <button class="primary" onclick="showPage('services')">← BACK</button>
+</section>
+
+<!-- PROFESSIONAL DASHBOARD -->
+<section class="page hidden" id="professional">
+  <h2 class="section-title">Professional <span class="orange">Dashboard</span></h2>
+  <p class="desc">Manage your services and pricing.</p>
+
+  <div class="panel">
+    <h3>My Professional Profile</h3>
+    <div id="proProfile"></div>
+
+    <h3 style="margin-top:25px">Update Price & Payment</h3>
+    <form onsubmit="updateProfessional(event)">
+      <input class="field" id="updatePrice" type="number"
+      min="1" placeholder="New Price (₹)" required>
+
+      <select class="field" id="updatePayment" required>
+        <option value="">Payment Mode</option>
+        <option>Cash</option>
+        <option>COD</option>
+        <option>Both</option>
+      </select>
+
+      <button class="primary action">SAVE CHANGES</button>
+    </form>
+    <p class="notice" id="priceMessage"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Customer Requests</h3>
+    <div id="proRequests"></div>
+  </div>
+
+  <button class="primary" onclick="logout()">LOG OUT</button>
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+<section class="page hidden" id="customer">
+  <h2 class="section-title">Customer <span class="orange">Dashboard</span></h2>
+  <p class="desc">Welcome to your SewaPro account.</p>
+  <button class="primary" onclick="showPage('services')">BOOK A SERVICE</button>
+  <div class="panel">
+    <h3>My Requests</h3>
+    <div id="customerRequests"></div>
+  </div>
+  <button class="primary" onclick="logout()">LOG OUT</button>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section class="page hidden" id="adminLogin">
+  <h2 class="section-title"><span class="orange">Admin</span> Login</h2>
+  <p class="desc">Authorized access only.</p>
+
+  <div class="form-box">
+    <form onsubmit="adminLogin(event)">
+      <input class="field" id="adminNumber" type="tel"
+      maxlength="10" placeholder="Admin Mobile Number" required>
+      <button class="primary action">ACCESS ADMIN PANEL</button>
+    </form>
+    <p class="notice" id="adminMessage"></p>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="page hidden" id="admin">
+  <h2 class="section-title"><span class="orange">Admin</span> Control Panel</h2>
+  <p class="desc">SewaPro Management Dashboard</p>
+
+  <div class="stats">
+    <div class="stat"><b id="totalRequests">0</b><small>Total Requests</small></div>
+    <div class="stat"><b id="totalCustomers">0</b><small>Customers</small></div>
+    <div class="stat"><b id="totalPros">0</b><small>Professionals</small></div>
+    <div class="stat"><b id="totalRevenue">₹0</b><small>Recorded Revenue</small></div>
+  </div>
+
+  <div class="panel">
+    <h3>All Customer Requests</h3>
+    <div id="adminRequests"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Registered Professionals</h3>
+    <div id="adminProfessionals"></div>
+  </div>
+
+  <button class="primary" onclick="adminLogout()">LOG OUT</button>
+</section>
+
+<footer>
+  © 2027 <b style="color:#ff941c">SewaPro</b> · All Rights Reserved.
+  <br><br>Har Kaam Ke Liye, Ek App.
+</footer>
+
+<script>
+// ---------------- DATA ----------------
+
+const SERVICES = [
+  ["🔧","Plumber"],
+  ["⚡","Electrician"],
+  ["❄️","AC Technician"],
+  ["🎨","Painter"],
+  ["🚿","Geyser Technician"],
+  ["🧹","Maid"]
+];
+
+const ADMIN_NUMBERS = [
+  "9532109268",
+  "9793888198"
+];
+
+const read = key => {
+  try { return JSON.parse(localStorage.getItem(key)) || []; }
+  catch { return []; }
+};
+
+const save = (key,data) =>
+  localStorage.setItem(key,JSON.stringify(data));
+
+let currentRole = "Customer";
+let currentMode = "Login";
+let currentUser = null;
+let adminAuthenticated = false;
+
+const pageIds = [
+  "home","services","auth","request",
+  "professional","customer","adminLogin","admin"
+];
+
+// ---------------- NAVIGATION ----------------
+
+function showPage(id){
+  pageIds.forEach(page =>
+    document.getElementById(page).classList.toggle("hidden",page!==id)
+  );
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id==="professional") renderProfessional();
+  if(id==="customer") renderCustomer();
+  if(id==="admin") renderAdmin();
+}
+
+function setRole(role){
+  currentRole=role;
+
+  customerRole.classList.toggle("active",role==="Customer");
+  professionalRole.classList.toggle("active",role==="Professional");
+
+  professionalFields.classList.toggle("hidden",role!=="Professional");
+
+  authName.required=currentMode==="Signup";
+  authAddress.required=currentMode==="Signup";
+
+  experience.required=role==="Professional" && currentMode==="Signup";
+  authService.required=role==="Professional" && currentMode==="Signup";
+  professionalPrice.required=role==="Professional" && currentMode==="Signup";
+  professionalPayment.required=role==="Professional" && currentMode==="Signup";
+}
+
+function setMode(mode){
+  currentMode=mode;
+
+  loginMode.classList.toggle("active",mode==="Login");
+  signupMode.classList.toggle("active",mode==="Signup");
+
+  authName.classList.toggle("hidden",mode==="Login");
+  authAddress.classList.toggle("hidden",mode==="Login");
+  professionalFields.classList.toggle("hidden",
+    mode==="Login" || currentRole!=="Professional");
+
+  authName.required=mode==="Signup";
+  authAddress.required=mode==="Signup";
+
+  experience.required=mode==="Signup" && currentRole==="Professional";
+  authService.required=mode==="Signup" && currentRole==="Professional";
+  professionalPrice.required=mode==="Signup" && currentRole==="Professional";
+  professionalPayment.required=mode==="Signup" && currentRole==="Professional";
+}
+
+// ---------------- AUTHENTICATION DEMO ----------------
+
+function handleAuth(e){
+  e.preventDefault();
+
+  const phone=authPhone.value;
+  const password=authPassword.value;
+  const users=read("sewapro_users");
+
+  if(currentMode==="Signup"){
+    if(users.some(u=>u.phone===phone)){
+      authMessage.textContent="This mobile number is already registered.";
+      return;
+    }
+
+    const user={
+      id:Date.now(),
+      name:authName.value.trim(),
+      phone,
+      address:authAddress.value.trim(),
+      password,
+      role:currentRole,
+      service:currentRole==="Professional"?authService.value:"",
+      experience:currentRole==="Professional"?Number(experience.value):0,
+      price:currentRole==="Professional"?Number(professionalPrice.value):0,
+      payment:currentRole==="Professional"?professionalPayment.value:""
+    };
+
+    users.push(user);
+    save("sewapro_users",users);
+    currentUser=user;
+
+  } else {
+    const user=users.find(u=>
+      u.phone===phone &&
+      u.password===password &&
+      u.role===currentRole
+    );
+
+    if(!user){
+      authMessage.textContent="Incorrect mobile number, password or account type.";
+      return;
+    }
+
+    currentUser=user;
+  }
+
+  if(currentRole==="Professional") showPage("professional");
+  else showPage("customer");
+}
+
+// ---------------- CUSTOMER REQUEST ----------------
+
+function maidOption(){
+  const isMaid=reqService.value==="Maid";
+  maidBox.classList.toggle("hidden",!isMaid);
+  maidType.required=isMaid;
+}
+
+function selectService(service){
+  reqService.value=service;
+  maidOption();
+
+  if(currentUser && currentUser.role==="Customer"){
+    reqName.value=currentUser.name;
+    reqPhone.value=currentUser.phone;
+    reqAddress.value=currentUser.address;
+  }
+
+  showPage("request");
+}
+
+function submitRequest(e){
+  e.preventDefault();
+
+  if(!currentUser || currentUser.role!=="Customer"){
+    requestMessage.textContent="Please login as a customer first.";
+    return;
+  }
+
+  const requests=read("sewapro_requests");
+
+  const request={
+    id:Date.now(),
+    customerId:currentUser.id,
+    name:reqName.value.trim(),
+    phone:reqPhone.value,
+    address:reqAddress.value.trim(),
+    service:reqService.value,
+    maidType:reqService.value==="Maid"?maidType.value:"",
+    work:reqWork.value.trim(),
+    payment:reqPayment.value,
+    status:"New",
+    created:new Date().toLocaleString()
+  };
+
+  requests.unshift(request);
+  save("sewapro_requests",requests);
+
+  requestMessage.textContent=
+    "Request saved successfully! Thank you for choosing SewaPro.";
+
+  e.target.reset();
+  maidBox.classList.add("hidden");
+}
+
+// ---------------- PROFESSIONAL ----------------
+
+function updateProfessional(e){
+  e.preventDefault();
+
+  const users=read("sewapro_users");
+  const index=users.findIndex(u=>u.id===currentUser.id);
+
+  if(index<0)return;
+
+  users[index].price=Number(updatePrice.value);
+  users[index].payment=updatePayment.value;
+
+  save("sewapro_users",users);
+  currentUser=users[index];
+
+  priceMessage.textContent="Your price and payment mode updated!";
+  renderProfessional();
+}
+
+function renderProfessional(){
+  if(!currentUser)return;
+
+  const profile=`
+    <p class="notice">Name: ${escapeHTML(currentUser.name)}</p>
+    <p class="notice">Mobile: ${escapeHTML(currentUser.phone)}</p>
+    <p class="notice">Service: ${escapeHTML(currentUser.service)}</p>
+    <p class="notice">Experience: ${currentUser.experience} years</p>
+    <p class="notice">Price: ₹${currentUser.price}</p>
+    <p class="notice">Payment: ${escapeHTML(currentUser.payment)}</p>
+  `;
+
+  proProfile.innerHTML=profile;
+  updatePrice.value=currentUser.price||"";
+  updatePayment.value=currentUser.payment||"";
+
+  const requests=read("sewapro_requests").filter(r=>
+    r.service===currentUser.service
+  );
+
+  proRequests.innerHTML=requests.length?requests.map(r=>`
+    <div class="request-item">
+      <b>${escapeHTML(r.service)} ${r.maidType?"- "+escapeHTML(r.maidType):""}</b>
+      <p>Customer: ${escapeHTML(r.name)}</p>
+      <p>Mobile: ${escapeHTML(r.phone)}</p>
+      <p>Address: ${escapeHTML(r.address)}</p>
+      <p>Work: ${escapeHTML(r.work||"Not specified")}</p>
+      <p>Payment: ${escapeHTML(r.payment)}</p>
+      <p>Customer Request: ${escapeHTML(r.status)}</p>
+      <p>Your listed price: ₹${currentUser.price}</p>
+    </div>
+  `).join(""):"<p class='notice'>No matching customer requests yet.</p>";
+}
+
+// ---------------- CUSTOMER DASHBOARD ----------------
+
+function renderCustomer(){
+  if(!currentUser)return;
+
+  const requests=read("sewapro_requests").filter(r=>
+    r.customerId===currentUser.id
+  );
+
+  customerRequests.innerHTML=requests.length?requests.map(r=>`
+    <div class="request-item">
+      <b>${escapeHTML(r.service)}</b>
+      <p>Address: ${escapeHTML(r.address)}</p>
+      <p>Payment: ${escapeHTML(r.payment)}</p>
+      <p>Status: ${escapeHTML(r.status)}</p>
+      <p>Request date: ${escapeHTML(r.created)}</p>
+    </div>
+  `).join(""):"<p class='notice'>You have not booked a service yet.</p>";
+}
+
+// ---------------- ADMIN ----------------
+
+function adminLogin(e){
+  e.preventDefault();
+
+  const phone=adminNumber.value.trim();
+
+  if(ADMIN_NUMBERS.includes(phone)){
+    adminAuthenticated=true;
+    adminMessage.textContent="Access granted.";
+    showPage("admin");
+  }else{
+    adminMessage.textContent="Access denied. Unauthorized mobile number.";
+  }
+}
+
+function renderAdmin(){
+  if(!adminAuthenticated){
+    showPage("adminLogin");
+    return;
+  }
+
+  const requests=read("sewapro_requests");
+  const users=read("sewapro_users");
+  const professionals=users.filter(u=>u.role==="Professional");
+  const customers=users.filter(u=>u.role==="Customer");
+
+  totalRequests.textContent=requests.length;
+  totalCustomers.textContent=customers.length;
+  totalPros.textContent=professionals.length;
+
+  // Revenue is not counted until a real payment is verified.
+  totalRevenue.textContent="₹0";
+
+  adminRequests.innerHTML=requests.length?requests.map(r=>`
+    <div class="request-item">
+      <b>${escapeHTML(r.service)}</b>
+      <p>Customer: ${escapeHTML(r.name)}</p>
+      <p>Mobile: ${escapeHTML(r.phone)}</p>
+      <p>Address: ${escapeHTML(r.address)}</p>
+      <p>Payment: ${escapeHTML(r.payment)}</p>
+      <p>Date: ${escapeHTML(r.created)}</p>
+    </div>
+  `).join(""):"<p class='notice'>No requests available.</p>";
+
+  adminProfessionals.innerHTML=professionals.length?professionals.map(p=>`
+    <div class="request-item">
+      <b>${escapeHTML(p.name)}</b>
+      <p>Mobile: ${escapeHTML(p.phone)}</p>
+      <p>Service: ${escapeHTML(p.service)}</p>
+      <p>Experience: ${p.experience} years</p>
+      <p>Price: ₹${p.price}</p>
+      <p>Payment: ${escapeHTML(p.payment)}</p>
+    </div>
+  `).join(""):"<p class='notice'>No professionals registered.</p>";
+}
+
+function adminLogout(){
+  adminAuthenticated=false;
+  adminNumber.value="";
+  showPage("home");
+}
+
+// ---------------- LOGOUT ----------------
+
+function logout(){
+  currentUser=null;
+  showPage("home");
+}
+
+// ---------------- SECURITY HELPER ----------------
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+// ---------------- SERVICE CARDS ----------------
+
+serviceGrid.innerHTML=SERVICES.map(([icon,name])=>`
+  <button class="service" onclick="selectService('${name}')">
+    <div class="emoji">${icon}</div>
+    <h3>${name}</h3>
+    <p class="notice">Book Now →</p>
+  </button>
+`).join("");
+
+// ---------------- NEW YEAR COUNTDOWN ----------------
+
+const launchDate=new Date("2027-01-01T00:00:00+05:30").getTime();
+
+function countdown(){
+  const now=Date.now();
+  let distance=launchDate-now;
+
+  if(distance<=0){
+    days.textContent="00";
+    hours.textContent="00";
+    minutes.textContent="00";
+    seconds.textContent="00";
+    launchMessage.textContent="🎉 SEWAPRO IS NOW LIVE!";
+    return;
+  }
+
+  days.textContent=Math.floor(distance/86400000);
+  hours.textContent=String(
+    Math.floor(distance/3600000)%24
+  ).padStart(2,"0");
+
+  minutes.textContent=String(
+    Math.floor(distance/60000)%60
+  ).padStart(2,"0");
+
+  seconds.textContent=String(
+    Math.floor(distance/1000)%60
+  ).padStart(2,"0");
+
+  launchMessage.textContent="Coming Soon...";
+}
+
+countdown();
+setInterval(countdown,1000);
+
+// ---------------- ADMIN SHORTCUT ----------------
+// Open your website URL with #admin-login to show admin login.
+
+if(location.hash==="#admin-login"){
+  showPage("adminLogin");
+}
+
+</script>
+</body>
+</html>
